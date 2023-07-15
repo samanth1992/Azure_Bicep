@@ -1,0 +1,48 @@
+{
+    "location": {
+      "value": ""
+    },
+    "resourceGroupName": {
+      "value": ""
+    },
+    "appsubnet": {
+      "value": ""
+    },
+    "appsubnetaddressprefix": {
+      "value": ""
+    },
+    "dbsubnet": {
+      "value": ""
+    },
+    "dbsubnetaddressprefix": {
+      "value": ""
+    },
+    "dmzsubnet": {
+      "value": ""
+    },
+    "dmzsubnetaddressprefix": {
+      "value": ""
+    },
+    "nsgid": {
+      "value": ""
+    },
+    "vnetaddressprefix": {
+      "value": ""
+    },
+    "vnetname": {
+      "value": ""
+    },
+    "keyVaultName": {
+      "value": ""
+    },
+    "vmname": {
+      "value": ""
+    },
+    "workspacename": {
+      "value": ""
+    },
+    "tags": {
+      "value": {}
+    }
+  }
+  
