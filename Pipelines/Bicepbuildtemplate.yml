@@ -1,0 +1,20 @@
+ parameters:
+  - name: RepoBranch
+    type: string
+ stages:
+   - stage: 'BuildStage'
+     jobs:
+       -  job: 'Build'
+          steps:
+             - checkout: ${{parameters.RepoBranch}}
+             - task: CopyFiles@2
+               displayName: 'Copy Bicep template files'
+               inputs:
+                 SourceFolder: '$(Build.SourcesDirectory)/Modules'
+                 Contents: '**'
+                 TargetFolder: '$(Build.ArtifactStagingDirectory)/bicep'
+             - task: PublishPipelineArtifact@1
+               displayName: 'Publish Bicep template artifact'
+               inputs:
+                artifactName: 'Bicep'
+                targetPath: '$(Build.ArtifactStagingDirectory)'

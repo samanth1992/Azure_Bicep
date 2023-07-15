@@ -1,0 +1,56 @@
+parameters:
+  - name : ResourceGroupName
+    type : string    
+    
+  - name: ParameterFilePath
+    type: string
+    
+  - name: tempalteFilePath
+    type: string
+
+  - name: ServiceConnection
+    type : string
+  
+
+
+
+stages:
+  - stage: Dev 
+    displayName: 'ReleaseStage'
+    dependsOn: BuildStage
+    jobs:
+      - deployment: 'Dev_Deployment'
+        environment: Dev 
+        strategy:
+          runOnce:
+             deploy:
+                 steps:
+                  - download: current
+                    artifact: Bicep
+                    displayName: 'Download Bicep template artifact'
+                  - task: replacetokens@5
+                    displayName: 'Replacing Variable values'
+                    inputs:
+                      targetFiles: ${{parameters.ParameterFilePath}}
+                      encoding: 'auto'
+                      tokenPattern: 'default'
+                      writeBOM: true
+                      verbosity: 'detailed'
+                      actionOnMissing: 'fail'
+                      keepToken: false
+                      actionOnNoFiles: 'fail'
+                      enableTransforms: false
+                      enableRecursion: false
+                      useLegacyPattern: false
+                      enableTelemetry: true
+
+
+                  - task: AzureCLI@2
+                    displayName: 'Deploying Dev Resources'
+                    inputs:
+                      azureSubscription: ${{parameters.ServiceConnection}}
+                      scriptType: 'pscore'
+                      scriptLocation: 'inlineScript'
+                      inlineScript: 'az deployment group create --resource-group ${{parameters.ResourceGroupName}}   --template-file ${{parameters.tempalteFilePath}} --parameters ${{parameters.ParameterFilePath}}'
+                    
+                

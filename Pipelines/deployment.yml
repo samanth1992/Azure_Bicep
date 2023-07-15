@@ -1,0 +1,38 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+# trigger:
+# - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+    - group: dev-infra-deployment-variables
+  
+resources:
+  repositories: 
+    - repository: IAC
+      type: git
+      name: IAC
+      ref: main
+
+stages:
+ - template : Bicep-buildtemplate.yml
+   parameters:
+     RepoBranch : IAC
+   
+                
+ -  template: Bicep-Release-template.yml
+    parameters:
+      ResourceGroupName : $(ResourceGroupName)
+      ParameterFilePath : $(Pipeline.Workspace)/Bicep/bicep/main.parameters.json
+      tempalteFilePath : $(Pipeline.Workspace)/Bicep/bicep/main.bicep
+      ServiceConnection : $(ServiceConnection)
+                      
+              
+  
+     
+   
